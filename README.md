@@ -39,7 +39,7 @@ The workflow establishes an intermediate step toward material-aware semantic enr
   <a href="https://isharifi.github.io/scanbim/"><strong>Launch the interactive ScanBIM viewer</strong></a>
 </p>
 
-The browser-based explorer allows readers to inspect selected indoor point clouds and switch between the following representations. The current gallery contains 25 experimental scenes. No local installation or GPU inference is required to use the viewer.
+The browser-based explorer allows readers to inspect selected indoor point clouds and switch between the following representations. The current gallery presents one selected experimental scene. No local installation or GPU inference is required to use the viewer.
 
 | View | Description |
 | --- | --- |
@@ -137,7 +137,6 @@ The findings characterize material pseudo-label organization, compatibility with
 ## Research resources
 
 - [Interactive visualization](https://isharifi.github.io/scanbim/)
-- [Viewer source and export utilities](https://github.com/isharifi/isharifi.github.io/tree/main/scanbim)
 - [OpenScene](https://github.com/pengsongyou/openscene)
 - [SpatialLM-Dataset](https://huggingface.co/datasets/manycore-research/SpatialLM-Dataset)
 
