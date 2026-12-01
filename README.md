@@ -39,7 +39,7 @@ The workflow establishes an intermediate step toward material-aware semantic enr
   <a href="https://isharifi.github.io/scanbim/"><strong>Launch the interactive ScanBIM viewer</strong></a>
 </p>
 
-The browser-based explorer allows readers to inspect a selected indoor point cloud and switch between the following representations. The current gallery presents one selected experimental scene. No local installation or GPU inference is required to use the viewer.
+The browser-based explorer allows readers to inspect a selected indoor point cloud and switch between the following representations. The current gallery presents one experimental observation (`scene_000072_00_0`). No local installation or new model inference is required to use the viewer.
 
 | View | Description |
 | --- | --- |
@@ -54,15 +54,15 @@ The hybrid representation is a composition of Methods A and B, not a third indep
 
 ## Methodology
 
-Both strategies use XYZRGB point clouds and the same pretrained [OpenScene](https://github.com/pengsongyou/openscene) checkpoint and input-processing configuration. The eight visible-material categories are **wood, metal, concrete, glass, plastic, fabric, plasterboard, and tile**.
+Both strategies use XYZRGB point clouds without separate scene images and the same pretrained [OpenScene](https://github.com/pengsongyou/openscene) checkpoint and matching input-processing settings. Each method computes its scene-level features in a separate inference pass. The eight visible-material categories are **wood, metal, concrete, glass, plastic, fabric, plasterboard, and tile**. These categories provide a common comparison vocabulary rather than an exhaustive material taxonomy.
 
-**Method A: Global material prompting.** Each processed point is compared against the full eight-material vocabulary in the shared point-text embedding space. The resulting labels cover the processed scene without conditioning on element identity.
+**Method A: Global material prompting.** Each processed point is assigned the material with the highest cosine similarity to the global queries in the full eight-material vocabulary. The resulting labels cover the processed scene without conditioning on element identity. Structured regions are then used to collect these labels for element-level evaluation without altering the global predictions.
 
-**Method B: Object-conditioned prompting.** Provided SpatialLM-format architectural and object annotations establish spatial regions and element classes. Points extracted from those regions are evaluated with relational prompts of the form `<object class> made of <material>`, using class-specific candidate-material sets. The approach reuses dense scene-level features across element queries. A SpatialLM model is not run to predict the regions in this experiment.
+**Method B: Object-conditioned prompting.** Provided ground-truth SpatialLM-format architectural and object annotations establish spatial regions and element classes. Points extracted from those regions are assigned the highest-similarity candidate using relational prompts of the form `<object class> made of <material>` and class-specific candidate-material sets. The approach reuses dense scene-level features across element queries. A SpatialLM model is not run to predict the regions in this experiment. The comparison evaluates the combined effect of relational wording and candidate restriction, not their separate effects.
 
 **Hybrid representation.** Method A provides global scene coverage, and Method B replaces labels within structured regions. No additional inference is involved.
 
-Point-level assignments are aggregated into element and point-pooled class material distributions. Evaluation separates internal consistency from compatibility with a specified heuristic material reference. The prediction candidate sets and evaluation reference sets are distinct, but both encode object-material knowledge.
+Point-level assignments are aggregated into element and point-pooled class material distributions. Points in overlapping regions contribute separately to each relevant element; the pooled counts therefore represent point memberships rather than distinct physical points. Evaluation separates internal consistency from compatibility with a specified heuristic material reference. Consistency is point-weighted within classes where relevant and across classes; prior-alignment measures average equally across represented classes after pooling point counts within each class. The prediction candidate sets and evaluation reference sets are distinct, but both encode object-material knowledge.
 
 ## Experimental setup
 
@@ -73,11 +73,14 @@ Point-level assignments are aggregated into element and point-pooled class mater
 | Evaluated structured elements | 374,647 |
 | Represented semantic class labels | 95 |
 | Visible-material categories | 8 |
-| Repeated evaluation sizes | 200, 2,000, 20,000 |
+| Evaluation sizes (room-level observations) | 200, 2,000, 20,000 |
+| Minimum extracted points per evaluated element | 30 |
 
-The population uses synthetic indoor point clouds from [SpatialLM-Dataset](https://huggingface.co/datasets/manycore-research/SpatialLM-Dataset), restricted to configuration 0 (eight panoramic views). The completed predictions were evaluated at three observation counts. Smaller cohorts use 100 matched nested random selections from the fixed population; the full 20,000-observation endpoint is evaluated once. Separate comparisons between disjoint observation-ID subsets examine repeatability.
+The population uses synthetic indoor point clouds from [SpatialLM-Dataset](https://huggingface.co/datasets/manycore-research/SpatialLM-Dataset), restricted to configuration 0 (eight panoramic views). The 20,000 room-level observations were randomly selected from eligible configuration-0 metadata records, with all released metadata splits eligible, using seed 20261002. Several observations may share a parent scene, so 20,000 observations do not imply 20,000 independent parent scenes. The 95 represented semantic labels include architectural elements and annotation variants and are not an official dataset object-category count.
 
-The matched Method A/B inference runs were executed using NVIDIA A40 GPUs on AAU AI Cloud, with Slurm and a Singularity software environment. Subsequent evaluation-scale analysis reuses the saved predictions and does not require retraining or additional model inference.
+The completed predictions were evaluated at three observation counts. The smaller cohorts use 100 matched random selections without replacement from the fixed 20k population, with each 200-observation subset nested within its corresponding 2,000-observation subset (resampling seed 20261008). Their reported scores are medians, whereas the full 20,000-observation endpoint is evaluated once. The 2.5th and 97.5th percentiles describe variation across selections, not confidence bounds for independent buildings or material accuracy. Separate comparisons between disjoint observation-ID subsets examine repeatability.
+
+The completed 20k inference runs were executed on AAU AI Cloud using NVIDIA A10 GPUs, with jobs scheduled through Slurm and the software environment packaged in Singularity. Subsequent evaluation-scale analysis recomputes distributions and metrics from saved per-element material counts, without additional model training or point-cloud inference.
 
 ## Results
 
@@ -152,24 +155,26 @@ The two plots show material pseudo-label fractions within annotated element regi
   <a href="media/paper/method-a-distributions.pdf"><img src="media/paper/method-a-distributions.png" alt="Stacked material pseudo-label distributions for Method A across 20 selected semantic classes" width="100%"></a>
 </p>
 
-<p align="center"><em>Figure 4. Material distributions from Method A using global material prompting.</em> [<a href="media/paper/method-a-distributions.pdf">Original PDF</a>]</p>
+<p align="center"><em>Figure 4. Material distributions from Method A using global material prompting. Stacked bars show fractions of points assigned to each material within annotated element regions for 20 selected semantic classes in the 20,000-observation evaluation.</em> [<a href="media/paper/method-a-distributions.pdf">Original PDF</a>]</p>
 
 <p align="center">
   <a href="media/paper/method-b-distributions.pdf"><img src="media/paper/method-b-distributions.png" alt="Stacked material pseudo-label distributions for Method B across the same 20 selected semantic classes" width="100%"></a>
 </p>
 
-<p align="center"><em>Figure 5. Material distributions from Method B using relational prompts and class-specific material candidate sets.</em> [<a href="media/paper/method-b-distributions.pdf">Original PDF</a>]</p>
+<p align="center"><em>Figure 5. Material distributions from Method B using relational prompts and material candidate sets specific to each object class. Results use the same evaluation population, selected classes, class order, material colours, and fraction scale as Figure 4.</em> [<a href="media/paper/method-b-distributions.pdf">Original PDF</a>]</p>
 
 ### Internal consistency
 
-The study uses point-weighted concentration and element-to-class agreement measures. Object conditioning produces more concentrated class distributions and closer agreement between elements and the corresponding class patterns.
+The study uses point-weighted concentration and element-to-class agreement measures. Object conditioning produces more concentrated class distributions and closer agreement between elements and the corresponding class patterns. JSD denotes Jensen-Shannon divergence.
 
-| Metric | Method A | Method B |
-| --- | ---: | ---: |
-| Top-1 material fraction (higher) | 0.685 | **0.806** |
-| Dominant-material agreement (higher) | 0.790 | **0.875** |
-| Normalized entropy (lower) | 0.459 | **0.258** |
-| Instance-to-class JSD (lower) | 0.131 | **0.069** |
+The following values reproduce Table 2 of the manuscript. The 200- and 2,000-observation entries are medians over 100 matched nested selections; the 20,000-observation entries are the full-cohort results.
+
+| Metric | A (200) | B (200) | A (2,000) | B (2,000) | A (20,000) | B (20,000) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Top-1 material fraction (higher) | 0.689 | **0.810** | 0.685 | **0.806** | 0.685 | **0.806** |
+| Dominant-material agreement (higher) | 0.802 | **0.882** | 0.792 | **0.876** | 0.790 | **0.875** |
+| Normalized entropy (lower) | 0.452 | **0.252** | 0.458 | **0.257** | 0.459 | **0.258** |
+| Instance-to-class JSD (lower) | 0.126 | **0.066** | 0.131 | **0.068** | 0.131 | **0.069** |
 
 ### Heuristic reference alignment
 
@@ -181,14 +186,16 @@ Reference compatibility is evaluated by equally averaging class-level comparison
 
 <p align="center"><em>Figure 6. Specified heuristic material reference distributions for the same 20 classes and class order as Figures 4 and 5. The distributions encode typical relationships between object classes and materials and provide a common semantic reference for both methods. They are not measured material compositions of the evaluated instances.</em></p>
 
-| Metric | Method A | Method B |
-| --- | ---: | ---: |
-| Prior JSD similarity | 0.537 | **0.780** |
-| Prior L1 similarity | 0.403 | **0.610** |
-| Plausible material mass | 0.518 | **0.949** |
-| Prior dominant-material match | 0.284 | **0.453** |
+The following values reproduce Table 3 of the manuscript, with the same median and full-cohort convention as Table 2.
 
-These scores compare predictions with class-specific heuristic expectations rather than measured material compositions.
+| Metric | A (200) | B (200) | A (2,000) | B (2,000) | A (20,000) | B (20,000) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Prior JSD similarity | 0.491 | **0.787** | 0.521 | **0.770** | 0.537 | **0.780** |
+| Prior L1 similarity | 0.366 | **0.618** | 0.389 | **0.603** | 0.403 | **0.610** |
+| Plausible material mass | 0.479 | **0.964** | 0.515 | **0.948** | 0.518 | **0.949** |
+| Prior dominant-material match | 0.272 | **0.494** | 0.280 | **0.467** | 0.284 | **0.453** |
+
+These scores compare predictions with class-specific heuristic expectations rather than measured material compositions. Method B has greater reference compatibility at all three evaluation sizes. Absolute scores need not vary monotonically because the represented class set also changes: median class coverage is 77 labels at 200 observations and 93 at 2,000, with 95 labels in the full cohort.
 
 ### Repeatability across observation subsets
 
@@ -205,11 +212,11 @@ The comparative ordering persists across the three evaluation sizes. At the two 
 | 200 | 0.077 | **0.042** | 0.738 | **0.845** |
 | 2,000 | 0.045 | **0.025** | 0.812 | **0.909** |
 
-Values are medians over 100 subset-pair repetitions. Disjoint observation identifiers do not guarantee disjoint parent scenes.
+Values are medians over 100 subset-pair repetitions. Disjoint observation identifiers do not guarantee disjoint parent scenes. Both methods have lower mean class JSD and higher dominant-material retention at the larger subset size; Method B is more repeatable at both sizes. These comparisons concern the fixed observation population and do not establish an optimal sample size or generalization to independent parent scenes.
 
 ### Computational runtime
 
-A separate steady-state inference comparison uses 250 randomly selected observations on an NVIDIA A10 GPU with 24 GB of memory. The timing excludes initial model loading and text embedding preparation, including generation and caching of object-specific embeddings.
+A separate steady-state inference comparison uses 250 randomly selected indoor point-cloud observations on an NVIDIA A10 GPU with 24 GB of GPU memory. Both methods use the same pretrained OpenScene backbone and input observations, with GPU synchronization applied during timing. The measurements exclude initial model loading and text embedding preparation, including generation and caching of object-specific text embeddings for Method B.
 
 | Runtime metric (seconds per observation) | Method A | Method B |
 | --- | ---: | ---: |
@@ -220,27 +227,42 @@ A separate steady-state inference comparison uses 250 randomly selected observat
 | Mean OpenScene feature extraction | 0.1218 | 0.1210 |
 | Mean material processing | 0.0038 | 0.4111 |
 
-Method B requires approximately 4.24 times the mean inference time of Method A, with the additional runtime concentrated in material processing.
+The mean inference-time ratio is approximately 4.24 (Method B divided by Method A). Mean OpenScene feature extraction time is similar, while the additional runtime is concentrated in material processing. Method B also exhibits greater runtime variability.
 
 ### Multi-candidate robustness
 
-After excluding seven single-candidate classes, 88 represented labels and 348,860 elements remain. Method B retains higher dominant-material agreement (0.859 versus 0.816), lower instance-to-class JSD (0.078 versus 0.126), and higher prior L1 similarity (0.579 versus 0.398). The reduced gaps illustrate the influence of candidate restriction while showing that the observed ordering is not confined to single-candidate classes.
+The multi-candidate analysis excludes the seven classes for which Method B has only fabric as a candidate: bedding, carpet, cinema_curtain, curtain, cushion, pillow, and towel_and_blanket. The same filter is applied to both methods within each matched observation selection. In the full cohort, the excluded classes contain 25,787 elements, leaving 88 represented labels and 348,860 elements.
+
+| Full-cohort multi-candidate metric | Method A | Method B |
+| --- | ---: | ---: |
+| Top-1 material fraction | 0.710 | **0.780** |
+| Dominant-material agreement | 0.816 | **0.859** |
+| Normalized entropy | 0.443 | **0.292** |
+| Instance-to-class JSD | 0.126 | **0.078** |
+| Prior JSD similarity | 0.530 | **0.762** |
+| Prior L1 similarity | 0.398 | **0.579** |
+| Plausible material mass | 0.523 | **0.945** |
+| Prior dominant-material match | 0.250 | **0.409** |
+
+The reduced gaps illustrate the influence of candidate restriction while showing that the observed ordering is not confined to single-candidate classes. The values above are reported in Sections 6.2 and 6.3 and Appendix A.1 of the manuscript.
 
 <p align="center">
   <a href="media/paper/multi-candidate-consistency.pdf"><img src="media/paper/multi-candidate-consistency.png" alt="Multi-candidate consistency metrics at 200, 2,000 and 20,000 observations" width="100%"></a>
 </p>
 
-<p align="center"><em>Figure 8. Multi-candidate consistency at three observation counts using the point-weighted definitions of the main analysis. Lines show medians across 100 selections at 200 and 2,000 observations and the complete-cohort value at 20,000. Bands describe the 2.5th to 97.5th percentiles across the smaller selections; the full-cohort endpoint is evaluated once.</em> [<a href="media/paper/multi-candidate-consistency.pdf">Original PDF</a>]</p>
+<p align="center"><em>Figure A.1. Multi-candidate consistency at three observation counts using the point-weighted definitions of the main analysis. Lines show medians across 100 selections at 200 and 2,000 observations and the complete-cohort value at 20,000. Bands describe the 2.5th to 97.5th percentiles across the smaller selections; the full-cohort endpoint is evaluated once.</em> [<a href="media/paper/multi-candidate-consistency.pdf">Original PDF</a>]</p>
 
 <p align="center">
   <a href="media/paper/multi-candidate-prior.pdf"><img src="media/paper/multi-candidate-prior.png" alt="Heuristic-reference alignment after excluding single-candidate classes" width="100%"></a>
 </p>
 
-<p align="center"><em>Figure 9. Heuristic-reference alignment after excluding single-candidate classes. Predicted class distributions pool point counts; metric values are subsequently averaged equally across represented classes. The median-and-percentile convention matches Figure 8. The comparison concerns compatibility with the specified reference rather than independently verified material accuracy.</em> [<a href="media/paper/multi-candidate-prior.pdf">Original PDF</a>]</p>
+<p align="center"><em>Figure A.2. Heuristic-reference alignment after excluding single-candidate classes. Predicted class distributions pool point counts; metric values are subsequently averaged equally across represented classes. The median-and-percentile convention matches Figure A.1. The comparison concerns compatibility with the specified reference rather than independently verified material accuracy.</em> [<a href="media/paper/multi-candidate-prior.pdf">Original PDF</a>]</p>
 
 ## Interpretation and limitations
 
-The findings characterize material pseudo-label organization, compatibility with a heuristic reference, and repeatability within the selected synthetic population. They do not establish verified material-label accuracy or generalization to real buildings. Candidate restriction and reference definitions both encode domain knowledge. Controlled prompt/candidate ablations, independent material annotations, predicted structured regions and real-scan evaluation remain important directions for further work.
+The findings characterize material pseudo-label organization, compatibility with a heuristic reference, and repeatability within the selected synthetic population. They do not establish verified material-label accuracy or generalization to real buildings. Candidate restriction and reference definitions both encode domain knowledge; their contributions cannot be isolated by the present comparison. Class support is uneven, with 19 of the 95 labels having fewer than 100 evaluated elements. In Appendix A.2, 14 labels (977 elements) use the full-vocabulary candidate fallback, and nine labels (298 elements) use heuristic-reference fallback. These are separate mapping mechanisms.
+
+Future work includes controlled prompt/candidate ablations, independent material annotations, real building scans, other observation configurations, predicted structured regions, and parent-scene-disjoint evaluation. Calibrated scene images could provide complementary appearance evidence, while confidence-based selection and targeted human verification could support weak or semi-supervised material learning and subsequent material-aware BIM enrichment.
 
 ## Research resources
 
