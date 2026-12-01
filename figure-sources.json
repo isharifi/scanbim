@@ -1,0 +1,210 @@
+{
+  "source_tex": "main.tex",
+  "figure_count": 9,
+  "original_asset_count": 29,
+  "assets": [
+    {
+      "latex_source": "figure/overview.png",
+      "repository_file": "media/paper/overview.png",
+      "sha256": "625e8546d001bb48a511ac451206c88deab526eac2151ee1473eb204c8d8edb7",
+      "bytes": 302124,
+      "github_preview": "media/paper/overview.png"
+    },
+    {
+      "latex_source": "figure/living3 o.png",
+      "repository_file": "media/paper/living3-o.png",
+      "sha256": "3dbbb3bd4c97218492859d7e8589373a4f1021ed86bdaffe8b2ca40d63a94f37",
+      "bytes": 959477,
+      "github_preview": "media/paper/living3-o.png"
+    },
+    {
+      "latex_source": "figure/living o.png",
+      "repository_file": "media/paper/living-o.png",
+      "sha256": "37819b33081dcfcdb9ccd000b2dfe072a6fd924ccdb80be79c1c7410cff32d4a",
+      "bytes": 1301147,
+      "github_preview": "media/paper/living-o.png"
+    },
+    {
+      "latex_source": "figure/living2 o.png",
+      "repository_file": "media/paper/living2-o.png",
+      "sha256": "464dcf143fff2c58ad3de29a08407af94585955eaffbbb999936261df4eaa8b2",
+      "bytes": 1177333,
+      "github_preview": "media/paper/living2-o.png"
+    },
+    {
+      "latex_source": "figure/bathroom o.png",
+      "repository_file": "media/paper/bathroom-o.png",
+      "sha256": "a89aae9fae19b355120b94a79553c3c0eb0930f4bb88d01c64c679f11c7fb5c5",
+      "bytes": 1087471,
+      "github_preview": "media/paper/bathroom-o.png"
+    },
+    {
+      "latex_source": "figure/living3 a.png",
+      "repository_file": "media/paper/living3-a.png",
+      "sha256": "0a82740bf51f42ec58323ab9173a6082222b9f1306cd8511123a01bcad324eb4",
+      "bytes": 824210,
+      "github_preview": "media/paper/living3-a.png"
+    },
+    {
+      "latex_source": "figure/living a.png",
+      "repository_file": "media/paper/living-a.png",
+      "sha256": "19bfc6f4d77f4459d61ee95af1427c2c365995a787d28b8bf831aff1e515bd4f",
+      "bytes": 1214778,
+      "github_preview": "media/paper/living-a.png"
+    },
+    {
+      "latex_source": "figure/living2 a.png",
+      "repository_file": "media/paper/living2-a.png",
+      "sha256": "35713999fb2ba1b9f8267bb87b531fc807ee98675759e8937b37124b1442403d",
+      "bytes": 1033220,
+      "github_preview": "media/paper/living2-a.png"
+    },
+    {
+      "latex_source": "figure/bathroom a.png",
+      "repository_file": "media/paper/bathroom-a.png",
+      "sha256": "f9b369f9761ef32dcb8d18aa0f2707491f77f203420e01e0946da80acb089f7d",
+      "bytes": 972061,
+      "github_preview": "media/paper/bathroom-a.png"
+    },
+    {
+      "latex_source": "figure/living3 b.png",
+      "repository_file": "media/paper/living3-b.png",
+      "sha256": "bb4736c3d02e8b35609699500ef4bf48187612df97f8d34355848713891ac263",
+      "bytes": 885849,
+      "github_preview": "media/paper/living3-b.png"
+    },
+    {
+      "latex_source": "figure/living b.png",
+      "repository_file": "media/paper/living-b.png",
+      "sha256": "b26b06b74294cf2b78af05f509b3d743f25ad31fe2f04cb5f246b1c55483560d",
+      "bytes": 1152688,
+      "github_preview": "media/paper/living-b.png"
+    },
+    {
+      "latex_source": "figure/living2 b.png",
+      "repository_file": "media/paper/living2-b.png",
+      "sha256": "be923ecaf2b087e9b42153f1344a73b86ce8777993f677dffe8033bf9ba5bf2c",
+      "bytes": 1023692,
+      "github_preview": "media/paper/living2-b.png"
+    },
+    {
+      "latex_source": "figure/bathroom b.png",
+      "repository_file": "media/paper/bathroom-b.png",
+      "sha256": "6f361122afd6bb78aa4589883e94e972f102d81367b8b022ae9b13b95f0f2178",
+      "bytes": 973854,
+      "github_preview": "media/paper/bathroom-b.png"
+    },
+    {
+      "latex_source": "figure/living3 h.png",
+      "repository_file": "media/paper/living3-h.png",
+      "sha256": "514d04b381d24f59116715f39ab7c94ab32c10346ff513627d3e27bb0e2349ab",
+      "bytes": 841631,
+      "github_preview": "media/paper/living3-h.png"
+    },
+    {
+      "latex_source": "figure/living h.png",
+      "repository_file": "media/paper/living-h.png",
+      "sha256": "e363d3f95cad8cb8f4254bb9b0f4dc9eaa32c278d7536dc307f84d5facee17ab",
+      "bytes": 1225220,
+      "github_preview": "media/paper/living-h.png"
+    },
+    {
+      "latex_source": "figure/living2 h.png",
+      "repository_file": "media/paper/living2-h.png",
+      "sha256": "6bccb44e3fdec393ca965cee347ddb93f7e0cd9ec7cb1f18e73b9fa095677131",
+      "bytes": 1015616,
+      "github_preview": "media/paper/living2-h.png"
+    },
+    {
+      "latex_source": "figure/bathroom h.png",
+      "repository_file": "media/paper/bathroom-h.png",
+      "sha256": "f04d277d4cd7673387005e7d130d8491c074a4d3e2e2be46af330bad69d7db02",
+      "bytes": 970138,
+      "github_preview": "media/paper/bathroom-h.png"
+    },
+    {
+      "latex_source": "figure/living3 s.png",
+      "repository_file": "media/paper/living3-s.png",
+      "sha256": "cf8eabc945fed4e537c65096901585c80f9329a75eec50cb8730f821cc55517d",
+      "bytes": 690330,
+      "github_preview": "media/paper/living3-s.png"
+    },
+    {
+      "latex_source": "figure/living s.png",
+      "repository_file": "media/paper/living-s.png",
+      "sha256": "b827a04eae9ddf511c392f9e6b6a2c919a8d0141a29e19c552e0e74017efd007",
+      "bytes": 956214,
+      "github_preview": "media/paper/living-s.png"
+    },
+    {
+      "latex_source": "figure/living2 s.png",
+      "repository_file": "media/paper/living2-s.png",
+      "sha256": "761eba6caf4adfc488fae114c8ea6bf84485c35e6815028bc62182abcab48d96",
+      "bytes": 911906,
+      "github_preview": "media/paper/living2-s.png"
+    },
+    {
+      "latex_source": "figure/bathroom s.png",
+      "repository_file": "media/paper/bathroom-s.png",
+      "sha256": "fe09db45f7ff48a32a711741dde23ae4806a422a3965f51d582c21e7aacbbeb9",
+      "bytes": 839645,
+      "github_preview": "media/paper/bathroom-s.png"
+    },
+    {
+      "latex_source": "figure/exterior.png",
+      "repository_file": "media/paper/exterior.png",
+      "sha256": "22a3646cf6efc3388d12a1366cdf5f7c7452beca6770ac227f41575c99ee117b",
+      "bytes": 1722419,
+      "github_preview": "media/paper/exterior.png"
+    },
+    {
+      "latex_source": "figure/interior.png",
+      "repository_file": "media/paper/interior.png",
+      "sha256": "1457a527e2b3a768bf56d29c60e748e9ac40abab70f35cec0f31595baccfc89e",
+      "bytes": 2096295,
+      "github_preview": "media/paper/interior.png"
+    },
+    {
+      "latex_source": "figure/Figure4_20k_Method_A_vertical (1).pdf",
+      "repository_file": "media/paper/method-a-distributions.pdf",
+      "sha256": "00a220a11147046b2a2398c8ce6fa6fe885713b06b68ffed0a80342cfcf66cdd",
+      "bytes": 56295,
+      "github_preview": "media/paper/method-a-distributions.png"
+    },
+    {
+      "latex_source": "figure/Figure4_20k_Method_B_vertical (1).pdf",
+      "repository_file": "media/paper/method-b-distributions.pdf",
+      "sha256": "39d548266c19eff784edf9484b2fb1d8a27c1fd149e14cb3bd299618001a919a",
+      "bytes": 54828,
+      "github_preview": "media/paper/method-b-distributions.png"
+    },
+    {
+      "latex_source": "figure/Prior_reference_material_distribution_matching20_vertical (1).png",
+      "repository_file": "media/paper/heuristic-reference.png",
+      "sha256": "040673bb797dbf93c235806ec3180bb8ba66c5f637d623d43be942260d6937c2",
+      "bytes": 379277,
+      "github_preview": "media/paper/heuristic-reference.png"
+    },
+    {
+      "latex_source": "figure/distribution_repeatability_observations.pdf",
+      "repository_file": "media/paper/distribution-repeatability.pdf",
+      "sha256": "15384dec7aa04a7c728666b18298800dea337265aa123c2416d77e0a2332945b",
+      "bytes": 15204,
+      "github_preview": "media/paper/distribution-repeatability.png"
+    },
+    {
+      "latex_source": "figure/multi_candidate_consistency_observations.pdf",
+      "repository_file": "media/paper/multi-candidate-consistency.pdf",
+      "sha256": "cd29d734ef357b5ceabd78f731ede52953e26575c9ad1b4844533b65cc6f05e3",
+      "bytes": 17607,
+      "github_preview": "media/paper/multi-candidate-consistency.png"
+    },
+    {
+      "latex_source": "figure/multi_candidate_prior_observations.pdf",
+      "repository_file": "media/paper/multi-candidate-prior.pdf",
+      "sha256": "80c0734f2a18dee513b3da2e2d9d1ef4f2f656cba18f924062e07b7d11378897",
+      "bytes": 16959,
+      "github_preview": "media/paper/multi-candidate-prior.png"
+    }
+  ]
+}

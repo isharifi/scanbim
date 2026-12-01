@@ -18,16 +18,16 @@
 </p>
 
 <p align="center">
-  <img src="media/workflow.svg" alt="Overview of the structured material pseudo-labeling workflow" width="100%">
+  <img src="media/paper/overview.png" alt="Conceptual organization of the study, showing global and object-conditioned prompting, hybrid visualization, and distributional evaluation" width="100%">
 </p>
 
-<p align="center"><em>Study workflow, adapted from Figure 1 of the manuscript.</em></p>
+<p align="center"><em>Figure 1. Conceptual organization of the study. Methods A and B use the same OpenScene checkpoint and input-processing configuration. Provided ground-truth SpatialLM-format annotations define element regions and classes. Global and object-conditioned queries produce point labels for element- and class-level analyses of consistency, heuristic-reference compatibility, and stability. The hybrid view combines global coverage with object-conditioned refinement.</em></p>
 
 ## Overview
 
 Material information is important for enriching as-is building representations and supporting the assessment of existing buildings at renovation, deconstruction, and end of life. However, raw indoor point clouds do not explicitly provide material attributes, and independently verified material annotations remain scarce.
 
-This study investigates how structured architectural and object information can guide open-vocabulary material pseudo-labeling. It compares global material prompting with object-conditioned prompting under the same pretrained OpenScene configuration, using provided SpatialLM-format element regions and classes.
+This study investigates how structured architectural and object information can guide open-vocabulary material pseudo-labeling. It compares global material prompting with object-conditioned prompting under the same pretrained OpenScene configuration, using provided ground-truth SpatialLM-format element regions and classes.
 
 The research question is how structured object context affects pseudo-label consistency and semantic plausibility relative to global material prompting. The resulting material assignments are model-generated hypotheses about visible surface materials, not verified material annotations.
 
@@ -39,7 +39,7 @@ The workflow establishes an intermediate step toward material-aware semantic enr
   <a href="https://isharifi.github.io/scanbim/"><strong>Launch the interactive ScanBIM viewer</strong></a>
 </p>
 
-The browser-based explorer allows readers to inspect selected indoor point clouds and switch between the following representations. The current gallery presents one selected experimental scene. No local installation or GPU inference is required to use the viewer.
+The browser-based explorer allows readers to inspect a selected indoor point cloud and switch between the following representations. The current gallery presents one selected experimental scene. No local installation or GPU inference is required to use the viewer.
 
 | View | Description |
 | --- | --- |
@@ -81,11 +81,84 @@ The matched Method A/B inference runs were executed using NVIDIA A40 GPUs on AAU
 
 ## Results
 
+### Qualitative scene-level results
+
+The manuscript's development-stage scene examples illustrate the differences in spatial coverage. Global prompting can produce fragmented labels across semantically unrelated surfaces; object conditioning yields more coherent patterns within structured regions. The hybrid view preserves scene-wide coverage while introducing local refinement.
+
+<table>
+  <thead><tr><th>Representation</th><th>Scene 1</th><th>Scene 2</th><th>Scene 3</th><th>Scene 4</th></tr></thead>
+  <tbody>
+    <tr>
+      <th>Original RGB</th>
+      <td><a href="media/paper/living3-o.png"><img src="media/paper/living3-o.png" alt="Scene 1, Original RGB" width="100%"></a></td>
+      <td><a href="media/paper/living-o.png"><img src="media/paper/living-o.png" alt="Scene 2, Original RGB" width="100%"></a></td>
+      <td><a href="media/paper/living2-o.png"><img src="media/paper/living2-o.png" alt="Scene 3, Original RGB" width="100%"></a></td>
+      <td><a href="media/paper/bathroom-o.png"><img src="media/paper/bathroom-o.png" alt="Scene 4, Original RGB" width="100%"></a></td>
+    </tr>
+    <tr>
+      <th>Method A</th>
+      <td><a href="media/paper/living3-a.png"><img src="media/paper/living3-a.png" alt="Scene 1, Method A" width="100%"></a></td>
+      <td><a href="media/paper/living-a.png"><img src="media/paper/living-a.png" alt="Scene 2, Method A" width="100%"></a></td>
+      <td><a href="media/paper/living2-a.png"><img src="media/paper/living2-a.png" alt="Scene 3, Method A" width="100%"></a></td>
+      <td><a href="media/paper/bathroom-a.png"><img src="media/paper/bathroom-a.png" alt="Scene 4, Method A" width="100%"></a></td>
+    </tr>
+    <tr>
+      <th>Method B</th>
+      <td><a href="media/paper/living3-b.png"><img src="media/paper/living3-b.png" alt="Scene 1, Method B" width="100%"></a></td>
+      <td><a href="media/paper/living-b.png"><img src="media/paper/living-b.png" alt="Scene 2, Method B" width="100%"></a></td>
+      <td><a href="media/paper/living2-b.png"><img src="media/paper/living2-b.png" alt="Scene 3, Method B" width="100%"></a></td>
+      <td><a href="media/paper/bathroom-b.png"><img src="media/paper/bathroom-b.png" alt="Scene 4, Method B" width="100%"></a></td>
+    </tr>
+    <tr>
+      <th>Hybrid</th>
+      <td><a href="media/paper/living3-h.png"><img src="media/paper/living3-h.png" alt="Scene 1, Hybrid" width="100%"></a></td>
+      <td><a href="media/paper/living-h.png"><img src="media/paper/living-h.png" alt="Scene 2, Hybrid" width="100%"></a></td>
+      <td><a href="media/paper/living2-h.png"><img src="media/paper/living2-h.png" alt="Scene 3, Hybrid" width="100%"></a></td>
+      <td><a href="media/paper/bathroom-h.png"><img src="media/paper/bathroom-h.png" alt="Scene 4, Hybrid" width="100%"></a></td>
+    </tr>
+    <tr>
+      <th>SpatialLM classes</th>
+      <td><a href="media/paper/living3-s.png"><img src="media/paper/living3-s.png" alt="Scene 1, SpatialLM classes" width="100%"></a></td>
+      <td><a href="media/paper/living-s.png"><img src="media/paper/living-s.png" alt="Scene 2, SpatialLM classes" width="100%"></a></td>
+      <td><a href="media/paper/living2-s.png"><img src="media/paper/living2-s.png" alt="Scene 3, SpatialLM classes" width="100%"></a></td>
+      <td><a href="media/paper/bathroom-s.png"><img src="media/paper/bathroom-s.png" alt="Scene 4, SpatialLM classes" width="100%"></a></td>
+    </tr>
+  </tbody>
+</table>
+
+<p align="center"><em>Figure 2. Illustrative development-stage scene views. Columns correspond to four scenes; rows show original point-cloud appearance, Method A, Method B, the hybrid representation, and provided SpatialLM-format class annotations. Unassigned areas in the Method B display may retain their original RGB appearance. These illustrations explain spatial coverage and composition separately from the 20k quantitative analysis.</em></p>
+
+### Spatial ambiguity at element boundaries
+
+The window-curtain example illustrates geometric overlap and ambiguity at element boundaries. Closely spaced and partially occluding surfaces can contribute overlapping point support to an annotated region.
+
+<table>
+  <thead><tr><th>Exterior-facing view</th><th>Interior-facing view</th></tr></thead>
+  <tbody><tr>
+    <td><a href="media/paper/exterior.png"><img src="media/paper/exterior.png" alt="Window and curtain overlap, exterior-facing view" width="100%"></a></td>
+    <td><a href="media/paper/interior.png"><img src="media/paper/interior.png" alt="Window and curtain overlap, interior-facing view" width="100%"></a></td>
+  </tr></tbody>
+</table>
+
+<p align="center"><em>Figure 3. Illustrative window-curtain overlap viewed from opposite sides. The green rectangle denotes the annotated window region. Closely spaced and partially occluding surfaces complicate the separation of curtain fabric, glazing, and frame materials within geometric regions.</em></p>
+
+Explore these types of spatial behavior in the [interactive 3D demo](https://isharifi.github.io/scanbim/). The gallery and development-stage illustrations complement, but do not constitute, the 20,000-observation statistical analysis.
+
+### Object-class material distributions
+
+The two plots show material pseudo-label fractions within annotated element regions for the same 20 selected semantic classes in the 20,000-observation evaluation. The methods share the evaluation population, selected class order, material colours and fraction scale.
+
 <p align="center">
-  <img src="media/results.svg" alt="Comparison of the eight reported consistency and heuristic alignment metrics at 20,000 observations" width="100%">
+  <a href="media/paper/method-a-distributions.pdf"><img src="media/paper/method-a-distributions.png" alt="Stacked material pseudo-label distributions for Method A across 20 selected semantic classes" width="100%"></a>
 </p>
 
-<p align="center"><em>Visualization of the reported full-cohort values in Tables 2 and 3 of the manuscript. These measures are not material accuracy scores.</em></p>
+<p align="center"><em>Figure 4. Material distributions from Method A using global material prompting.</em> [<a href="media/paper/method-a-distributions.pdf">Original PDF</a>]</p>
+
+<p align="center">
+  <a href="media/paper/method-b-distributions.pdf"><img src="media/paper/method-b-distributions.png" alt="Stacked material pseudo-label distributions for Method B across the same 20 selected semantic classes" width="100%"></a>
+</p>
+
+<p align="center"><em>Figure 5. Material distributions from Method B using relational prompts and class-specific material candidate sets.</em> [<a href="media/paper/method-b-distributions.pdf">Original PDF</a>]</p>
 
 ### Internal consistency
 
@@ -102,6 +175,12 @@ The study uses point-weighted concentration and element-to-class agreement measu
 
 Reference compatibility is evaluated by equally averaging class-level comparisons, using point-pooled predicted distributions.
 
+<p align="center">
+  <img src="media/paper/heuristic-reference.png" alt="Specified heuristic material reference distributions for the same 20 semantic classes" width="100%">
+</p>
+
+<p align="center"><em>Figure 6. Specified heuristic material reference distributions for the same 20 classes and class order as Figures 4 and 5. The distributions encode typical relationships between object classes and materials and provide a common semantic reference for both methods. They are not measured material compositions of the evaluated instances.</em></p>
+
 | Metric | Method A | Method B |
 | --- | ---: | ---: |
 | Prior JSD similarity | 0.537 | **0.780** |
@@ -111,9 +190,15 @@ Reference compatibility is evaluated by equally averaging class-level comparison
 
 These scores compare predictions with class-specific heuristic expectations rather than measured material compositions.
 
-### Repeatability and candidate-space robustness
+### Repeatability across observation subsets
 
 The comparative ordering persists across the three evaluation sizes. At the two smaller sizes, the reported measures summarize repeated selections from the completed predictions rather than new inference runs.
+
+<p align="center">
+  <a href="media/paper/distribution-repeatability.pdf"><img src="media/paper/distribution-repeatability.png" alt="Class-distribution JSD and dominant-material retention across disjoint subsets of 200 or 2,000 observations" width="100%"></a>
+</p>
+
+<p align="center"><em>Figure 7. Repeatability between two disjoint observation-ID subsets of 200 or 2,000 observations each. Lines show medians over 100 subset-pair repetitions; bands show the 2.5th to 97.5th percentiles. Within each subset, class distributions pool point counts; comparisons between common classes receive equal weight.</em> [<a href="media/paper/distribution-repeatability.pdf">Original PDF</a>]</p>
 
 | Observations per disjoint subset | Mean class JSD A | Mean class JSD B | Dominant-material retention A | Dominant-material retention B |
 | ---: | ---: | ---: | ---: | ---: |
@@ -122,13 +207,36 @@ The comparative ordering persists across the three evaluation sizes. At the two 
 
 Values are medians over 100 subset-pair repetitions. Disjoint observation identifiers do not guarantee disjoint parent scenes.
 
+### Computational runtime
+
+A separate steady-state inference comparison uses 250 randomly selected observations on an NVIDIA A10 GPU with 24 GB of memory. The timing excludes initial model loading and text embedding preparation, including generation and caching of object-specific embeddings.
+
+| Runtime metric (seconds per observation) | Method A | Method B |
+| --- | ---: | ---: |
+| Mean inference time | 0.1256 | 0.5321 |
+| Standard deviation | 0.0502 | 0.3619 |
+| Median inference time | 0.1116 | 0.4191 |
+| 95th percentile | 0.2390 | 1.4197 |
+| Mean OpenScene feature extraction | 0.1218 | 0.1210 |
+| Mean material processing | 0.0038 | 0.4111 |
+
+Method B requires approximately 4.24 times the mean inference time of Method A, with the additional runtime concentrated in material processing.
+
+### Multi-candidate robustness
+
 After excluding seven single-candidate classes, 88 represented labels and 348,860 elements remain. Method B retains higher dominant-material agreement (0.859 versus 0.816), lower instance-to-class JSD (0.078 versus 0.126), and higher prior L1 similarity (0.579 versus 0.398). The reduced gaps illustrate the influence of candidate restriction while showing that the observed ordering is not confined to single-candidate classes.
 
-### Qualitative interpretation
+<p align="center">
+  <a href="media/paper/multi-candidate-consistency.pdf"><img src="media/paper/multi-candidate-consistency.png" alt="Multi-candidate consistency metrics at 200, 2,000 and 20,000 observations" width="100%"></a>
+</p>
 
-The manuscript's development-stage scene examples illustrate the differences in spatial coverage. Global prompting can produce fragmented labels across semantically unrelated surfaces; object conditioning yields more coherent patterns within structured regions. The hybrid view preserves scene-wide coverage while introducing local refinement. The window-curtain example illustrates geometric overlap and ambiguity at element boundaries.
+<p align="center"><em>Figure 8. Multi-candidate consistency at three observation counts using the point-weighted definitions of the main analysis. Lines show medians across 100 selections at 200 and 2,000 observations and the complete-cohort value at 20,000. Bands describe the 2.5th to 97.5th percentiles across the smaller selections; the full-cohort endpoint is evaluated once.</em> [<a href="media/paper/multi-candidate-consistency.pdf">Original PDF</a>]</p>
 
-Explore these types of spatial behavior in the [interactive 3D demo](https://isharifi.github.io/scanbim/). The gallery and development-stage illustrations complement, but do not constitute, the 20,000-observation statistical analysis.
+<p align="center">
+  <a href="media/paper/multi-candidate-prior.pdf"><img src="media/paper/multi-candidate-prior.png" alt="Heuristic-reference alignment after excluding single-candidate classes" width="100%"></a>
+</p>
+
+<p align="center"><em>Figure 9. Heuristic-reference alignment after excluding single-candidate classes. Predicted class distributions pool point counts; metric values are subsequently averaged equally across represented classes. The median-and-percentile convention matches Figure 8. The comparison concerns compatibility with the specified reference rather than independently verified material accuracy.</em> [<a href="media/paper/multi-candidate-prior.pdf">Original PDF</a>]</p>
 
 ## Interpretation and limitations
 
